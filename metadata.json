@@ -1,0 +1,6 @@
+{
+  "name": "BuildCost AI",
+  "description": "AI-powered construction cost estimation, blueprint analyzer, material quantity calculator, BOQ generator, quotation comparison, and project budget tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

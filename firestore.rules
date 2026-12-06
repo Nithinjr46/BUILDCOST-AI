@@ -1,0 +1,273 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidProject(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+             data.buildingType is string && data.buildingType in ['RESIDENTIAL', 'VILLA', 'FARM_HOUSE', 'COMMERCIAL'] &&
+             data.location is string && data.location.size() >= 1 && data.location.size() <= 120 &&
+             data.plotAreaSqFt is number && data.plotAreaSqFt >= 0 &&
+             data.builtUpAreaSqFt is number && data.builtUpAreaSqFt >= 50 && data.builtUpAreaSqFt <= 500000 &&
+             data.floors is int && data.floors >= 1 && data.floors <= 20 &&
+             data.bedrooms is int && data.bedrooms >= 0 && data.bedrooms <= 30 &&
+             data.bathrooms is int && data.bathrooms >= 0 && data.bathrooms <= 30 &&
+             data.quality is string && data.quality in ['BASIC', 'STANDARD', 'PREMIUM'] &&
+             data.expectedBudget is number && data.expectedBudget >= 0 &&
+             data.stage is string && data.stage.size() <= 80 &&
+             data.status is string && data.status in ['PLANNING', 'IN_PROGRESS', 'COMPLETED'] &&
+             data.estimatedMaterialCost is number && data.estimatedMaterialCost >= 0 &&
+             data.estimatedLabourCost is number && data.estimatedLabourCost >= 0 &&
+             data.estimatedOtherCost is number && data.estimatedOtherCost >= 0 &&
+             data.estimatedTotalCost is number && data.estimatedTotalCost >= 0 &&
+             data.costPerSqFt is number && data.costPerSqFt >= 0 &&
+             data.actualSpent is number && data.actualSpent >= 0 &&
+             data.gstPercent is number && data.gstPercent >= 0 && data.gstPercent <= 28 &&
+             data.contingencyPercent is number && data.contingencyPercent >= 0 && data.contingencyPercent <= 30 &&
+             data.thumbnailKey is string && data.thumbnailKey.size() <= 30 &&
+             data.demoData is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBoqItem(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.projectId is string && data.projectId.size() <= 128 &&
+             data.itemNumber is int && data.itemNumber >= 1 && data.itemNumber <= 500 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 50 &&
+             data.description is string && data.description.size() >= 2 && data.description.size() <= 160 &&
+             data.quantity is number && data.quantity >= 0 &&
+             data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 24 &&
+             data.materialRate is number && data.materialRate >= 0 &&
+             data.labourRate is number && data.labourRate >= 0 &&
+             data.totalAmount is number && data.totalAmount >= 0 &&
+             data.formulaNote is string && data.formulaNote.size() <= 200 &&
+             data.demoData is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMaterialRate(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 50 &&
+             data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 24 &&
+             data.materialRate is number && data.materialRate >= 0 &&
+             data.labourRate is number && data.labourRate >= 0 &&
+             data.location is string && data.location.size() <= 120 &&
+             data.sampleRate is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidQuotation(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.projectId is string && data.projectId.size() <= 128 &&
+             data.contractorName is string && data.contractorName.size() >= 2 && data.contractorName.size() <= 120 &&
+             data.totalCost is number && data.totalCost >= 0 &&
+             data.materialCost is number && data.materialCost >= 0 &&
+             data.labourCost is number && data.labourCost >= 0 &&
+             data.completionDays is int && data.completionDays >= 1 && data.completionDays <= 3650 &&
+             data.warrantyYears is int && data.warrantyYears >= 0 && data.warrantyYears <= 25 &&
+             data.includedWork is string && data.includedWork.size() <= 500 &&
+             data.excludedWork is string && data.excludedWork.size() <= 500 &&
+             data.paymentTerms is string && data.paymentTerms.size() <= 300 &&
+             data.demoData is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidExpense(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.projectId is string && data.projectId.size() <= 128 &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 50 &&
+             data.amount is number && data.amount > 0 &&
+             data.dateLabel is string && data.dateLabel.size() <= 40 &&
+             data.notes is string && data.notes.size() <= 300 &&
+             data.demoData is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      match /projects/{projectId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(projectId);
+        allow create: if isOwner(userId) &&
+                         isValidId(projectId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'name', 'buildingType', 'location', 'plotAreaSqFt',
+                           'builtUpAreaSqFt', 'floors', 'bedrooms', 'bathrooms', 'quality',
+                           'expectedBudget', 'stage', 'status', 'estimatedMaterialCost',
+                           'estimatedLabourCost', 'estimatedOtherCost', 'estimatedTotalCost',
+                           'costPerSqFt', 'actualSpent', 'gstPercent', 'contingencyPercent',
+                           'thumbnailKey', 'demoData', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'name', 'buildingType', 'location', 'plotAreaSqFt',
+                           'builtUpAreaSqFt', 'floors', 'bedrooms', 'bathrooms', 'quality',
+                           'expectedBudget', 'stage', 'status', 'estimatedMaterialCost',
+                           'estimatedLabourCost', 'estimatedOtherCost', 'estimatedTotalCost',
+                           'costPerSqFt', 'actualSpent', 'gstPercent', 'contingencyPercent',
+                           'thumbnailKey', 'demoData', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidProject(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(projectId) &&
+                         isValidProject(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'buildingType', 'location', 'plotAreaSqFt', 'builtUpAreaSqFt',
+                           'floors', 'bedrooms', 'bathrooms', 'quality', 'expectedBudget',
+                           'stage', 'status', 'estimatedMaterialCost', 'estimatedLabourCost',
+                           'estimatedOtherCost', 'estimatedTotalCost', 'costPerSqFt',
+                           'actualSpent', 'gstPercent', 'contingencyPercent', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(projectId);
+      }
+
+      match /boqItems/{itemId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow create: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'projectId', 'itemNumber', 'category', 'description',
+                           'quantity', 'unit', 'materialRate', 'labourRate', 'totalAmount',
+                           'formulaNote', 'demoData', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'projectId', 'itemNumber', 'category', 'description',
+                           'quantity', 'unit', 'materialRate', 'labourRate', 'totalAmount',
+                           'formulaNote', 'demoData', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidBoqItem(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         isValidBoqItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().projectId == existing().projectId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'itemNumber', 'category', 'description', 'quantity', 'unit',
+                           'materialRate', 'labourRate', 'totalAmount', 'formulaNote', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /materialRates/{rateId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(rateId);
+        allow create: if isOwner(userId) &&
+                         isValidId(rateId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'name', 'category', 'unit', 'materialRate',
+                           'labourRate', 'location', 'sampleRate', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'name', 'category', 'unit', 'materialRate',
+                           'labourRate', 'location', 'sampleRate', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidMaterialRate(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(rateId) &&
+                         isValidMaterialRate(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'category', 'unit', 'materialRate', 'labourRate',
+                           'location', 'sampleRate', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(rateId);
+      }
+
+      match /quotations/{quotationId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(quotationId);
+        allow create: if isOwner(userId) &&
+                         isValidId(quotationId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'projectId', 'contractorName', 'totalCost', 'materialCost',
+                           'labourCost', 'completionDays', 'warrantyYears', 'includedWork',
+                           'excludedWork', 'paymentTerms', 'demoData', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'projectId', 'contractorName', 'totalCost', 'materialCost',
+                           'labourCost', 'completionDays', 'warrantyYears', 'includedWork',
+                           'excludedWork', 'paymentTerms', 'demoData', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidQuotation(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(quotationId) &&
+                         isValidQuotation(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().projectId == existing().projectId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'contractorName', 'totalCost', 'materialCost', 'labourCost',
+                           'completionDays', 'warrantyYears', 'includedWork', 'excludedWork',
+                           'paymentTerms', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(quotationId);
+      }
+
+      match /expenses/{expenseId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(expenseId);
+        allow create: if isOwner(userId) &&
+                         isValidId(expenseId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'projectId', 'title', 'category', 'amount',
+                           'dateLabel', 'notes', 'demoData', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'projectId', 'title', 'category', 'amount',
+                           'dateLabel', 'notes', 'demoData', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidExpense(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(expenseId) &&
+                         isValidExpense(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().projectId == existing().projectId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'category', 'amount', 'dateLabel', 'notes', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(expenseId);
+      }
+    }
+  }
+}

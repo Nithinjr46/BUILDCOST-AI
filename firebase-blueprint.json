@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "ProjectRecord": {
+      "title": "Construction Project",
+      "description": "A homeowner or contractor construction estimation project with deterministic cost totals and budget tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "name": { "type": "string", "description": "Project title (2-120 chars)" },
+        "buildingType": { "type": "string", "enum": ["RESIDENTIAL", "VILLA", "FARM_HOUSE", "COMMERCIAL"] },
+        "location": { "type": "string", "description": "City / Region" },
+        "plotAreaSqFt": { "type": "number" },
+        "builtUpAreaSqFt": { "type": "number" },
+        "floors": { "type": "integer" },
+        "bedrooms": { "type": "integer" },
+        "bathrooms": { "type": "integer" },
+        "quality": { "type": "string", "enum": ["BASIC", "STANDARD", "PREMIUM"] },
+        "expectedBudget": { "type": "number" },
+        "stage": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLANNING", "IN_PROGRESS", "COMPLETED"] },
+        "estimatedMaterialCost": { "type": "number" },
+        "estimatedLabourCost": { "type": "number" },
+        "estimatedOtherCost": { "type": "number" },
+        "estimatedTotalCost": { "type": "number" },
+        "costPerSqFt": { "type": "number" },
+        "actualSpent": { "type": "number" },
+        "gstPercent": { "type": "number" },
+        "contingencyPercent": { "type": "number" },
+        "thumbnailKey": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "name", "buildingType", "location", "plotAreaSqFt", "builtUpAreaSqFt",
+        "floors", "bedrooms", "bathrooms", "quality", "expectedBudget", "stage", "status",
+        "estimatedMaterialCost", "estimatedLabourCost", "estimatedOtherCost", "estimatedTotalCost",
+        "costPerSqFt", "actualSpent", "gstPercent", "contingencyPercent", "thumbnailKey",
+        "demoData", "createdAt", "updatedAt"
+      ]
+    },
+    "BoqItemRecord": {
+      "title": "Bill of Quantities Item",
+      "description": "Line item in a project Bill of Quantities with quantity, material rate, labour rate, and deterministic total.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "itemNumber": { "type": "integer" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "materialRate": { "type": "number" },
+        "labourRate": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "formulaNote": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "projectId", "itemNumber", "category", "description", "quantity",
+        "unit", "materialRate", "labourRate", "totalAmount", "formulaNote", "demoData",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "MaterialRateRecord": {
+      "title": "Material Rate",
+      "description": "Editable local construction material and labour unit rate.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "materialRate": { "type": "number" },
+        "labourRate": { "type": "number" },
+        "location": { "type": "string" },
+        "sampleRate": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "name", "category", "unit", "materialRate", "labourRate",
+        "location", "sampleRate", "createdAt", "updatedAt"
+      ]
+    },
+    "QuotationRecord": {
+      "title": "Contractor Quotation",
+      "description": "Contractor quotation entry for side-by-side comparison.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "contractorName": { "type": "string" },
+        "totalCost": { "type": "number" },
+        "materialCost": { "type": "number" },
+        "labourCost": { "type": "number" },
+        "completionDays": { "type": "integer" },
+        "warrantyYears": { "type": "integer" },
+        "includedWork": { "type": "string" },
+        "excludedWork": { "type": "string" },
+        "paymentTerms": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "projectId", "contractorName", "totalCost", "materialCost", "labourCost",
+        "completionDays", "warrantyYears", "includedWork", "excludedWork", "paymentTerms",
+        "demoData", "createdAt", "updatedAt"
+      ]
+    },
+    "ExpenseRecord": {
+      "title": "Site Expense",
+      "description": "Recorded actual construction expense for planned vs actual budget tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "dateLabel": { "type": "string" },
+        "notes": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "projectId", "title", "category", "amount", "dateLabel",
+        "notes", "demoData", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectRecord" },
+      "description": "User-scoped construction estimation projects"
+    },
+    "/users/{userId}/boqItems/{itemId}": {
+      "schema": { "$ref": "#/entities/BoqItemRecord" },
+      "description": "User-scoped Bill of Quantities line items"
+    },
+    "/users/{userId}/materialRates/{rateId}": {
+      "schema": { "$ref": "#/entities/MaterialRateRecord" },
+      "description": "User-scoped editable material and labour rates"
+    },
+    "/users/{userId}/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/QuotationRecord" },
+      "description": "User-scoped contractor quotations for comparison"
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "User-scoped actual construction expenses"
+    }
+  }
+}
