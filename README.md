@@ -1,63 +1,76 @@
 # BuildCost AI – Your AI Construction Cost Expert
 
-**Built for:** Homingo Hackathon – Edition 01  
-**Track:** C1 – The $15-an-hour expert
+**An AI-powered construction estimation platform built for Homingo Hackathon – Edition 01, Track C1: The $15-an-hour Expert.**
 
-## About
+## 🎥 Project Demo
 
-BuildCost AI is an AI-powered construction estimation application designed to help homeowners and small contractors estimate construction costs more easily.
+**Demo Video:** [https://drive.google.com/file/d/13QVExg_AwVHBVZjHKciTOUrNvhB1s8xU/view]
 
-The application uses AI tools, including Google Gemini, to assist with blueprint analysis, material quantity estimation, labour cost calculation, budget planning and Bill of Quantities (BOQ) generation.
+## 🏗️ About the Project
 
-## Key Features
+BuildCost AI aims to make construction cost estimation easier and more accessible for homeowners, builders, and small contractors.
 
-- AI-powered blueprint analysis
-- Construction material quantity estimation
-- Cement, steel, sand and brick calculators
-- Labour cost estimation
-- Automated BOQ generation
-- Construction budget analysis
-- Contractor quotation comparison
-- PDF estimate reports
-- Interactive product demonstration
+Estimating construction costs involves complex calculations, material quantities, labour costs, and detailed documentation. BuildCost AI simplifies this process using AI-powered assistance and automated calculations.
 
-## How It Works
+## 💡 Key Features
 
-1. Enter project details or upload a blueprint.
+- **AI Blueprint Analysis** – Analyse uploaded construction drawings and extract available measurements.
+- **Material Estimation** – Calculate quantities of cement, steel, sand, bricks, concrete, and other materials.
+- **BOQ Generation** – Generate a structured Bill of Quantities.
+- **Cost Calculator** – Estimate material, labour, and overall construction costs.
+- **Quotation Comparison** – Compare construction quotations.
+- **Budget Analysis** – Understand estimated project expenses.
+- **PDF Reports** – Generate downloadable estimation reports.
+- **AI Construction Assistant** – Get help understanding construction estimates.
+
+## ⚙️ How It Works
+
+1. Enter project details or upload a building blueprint.
 2. Analyse available drawing information using AI.
-3. Review and edit extracted measurements.
+3. Review and verify extracted measurements.
 4. Calculate material quantities.
 5. Apply material and labour rates.
-6. Generate the BOQ and estimated budget.
-7. Export the estimation report as PDF.
+6. Generate the Bill of Quantities.
+7. Analyse the budget and generate a report.
 
-## Built With
+## 🛠️ Technology Stack
 
 - React
 - TypeScript
 - Tailwind CSS
 - Google Gemini AI
 - Firebase
-- JavaScript
+- JavaScript-based calculation engine
+- Recharts
 
-## AI-Assisted Development
+## 🤖 AI-Assisted Development
 
-BuildCost AI was developed with significant assistance from AI-powered development tools. Approximately 85% of the development work was completed with AI assistance, including code generation, UI design, debugging and implementation support.
+BuildCost AI was developed as part of a hackathon project with significant assistance from AI development tools.
 
-The project demonstrates how AI tools can help developers turn an idea into a working application more efficiently.
+Approximately **85% of the development work was AI-assisted**. AI tools helped with code generation, UI development, debugging, feature implementation, and problem-solving. The project involved human direction, review, testing, and integration.
 
-## Important Note
+The goal was to use AI not just as a feature inside the application, but also as a development tool to build a practical solution.
 
-This application is intended to support preliminary construction cost estimation. Generated quantities and costs depend on the accuracy of the supplied measurements and rates. Estimates should be reviewed by qualified construction professionals before being used for actual construction decisions.
+## 🎯 Hackathon Information
 
-## Hackathon
+| Detail | Information |
+|---|---|
+| Hackathon | Homingo Hackathon – Edition 01 |
+| Track | Track 3 – LLM Apps |
+| Problem Statement | C1 – The $15-an-hour Expert |
+| Project | BuildCost AI |
+| Category | AI-powered Construction Estimation |
 
-**Homingo Hackathon – Edition 01**  
-**Problem Statement:** C1 – The $15-an-hour expert
+## ⚠️ Disclaimer
 
-**Goal:** Make construction estimation more accessible, understandable and affordable through AI.
+BuildCost AI provides estimation assistance, not certified engineering advice. Results depend on the accuracy of supplied measurements, assumptions, and material rates. All estimates should be verified by qualified construction professionals before being used for actual construction.
+
+## 👨‍💻 Developer
+
+**Nithin Gowda J**  
+B.E. Computer Science and Engineering  
+PES Institute of Technology & Management, Shivamogga
 
 ---
 
-**Developed by:** Nithin Gowda J  
-**PES Institute of Technology & Management, Shivamogga**
+**BuildCost AI – Making Construction Estimation Smarter, Simpler, and More Accessible.**
